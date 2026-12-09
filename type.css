@@ -30,18 +30,7 @@ body { font-family: var(--serif); }
 button, input { font-family: inherit; }
 .split-title, .film-title, .archive-heading h2, .overlay-title, .player-information h2,
 .wordmark strong, .study-series-title, .exhibit-card-title { font-weight: 320; }
-.split-title {
-  grid-template-columns: minmax(0,1fr) var(--frame-width) minmax(0,1fr);
-  color: #fff2d6;
-  letter-spacing: -.065em;
-}
-.split-title span { min-width: 0; text-wrap: balance; }
-.split-title span:first-child { padding-right: .16em; }
-.split-title span:last-child { padding-left: .12em; }
-:lang(en) .split-title { font-size: clamp(3.6rem,7.8vw,9.5rem); letter-spacing: -.045em; }
-:lang(en) .long-name .split-title { font-size: clamp(3.15rem,6vw,8.8rem); }
 :lang(en) .split-title span:last-child, :lang(en) .study-series-title { font-style: italic; }
-:lang(en) .split-title span { line-height: .96; }
 .wordmark strong { letter-spacing: -.04em; }
 .wordmark small, .scroll-hint, .film-summary { letter-spacing: .03em; }
 .primary-navigation, .site-top-actions, .transport, .film-type, .film-summary,
@@ -71,7 +60,6 @@ button, input { font-family: inherit; }
 @media (min-width:701px) {
   .site-top { column-gap: clamp(10px,2.2vw,40px); }
   .stage-body[data-format="portrait"] .film-type { white-space: nowrap; }
-  :lang(en) .stage-body[data-format="portrait"] .split-title { font-size: clamp(3.55rem,8vw,9.9rem); }
 }
 @media (max-width:700px) {
   .stage-body[data-format="portrait"] { --frame-width: min(50vw,22svh); }
@@ -94,9 +82,6 @@ button, input { font-family: inherit; }
   :lang(en) .stage-collections { column-gap: 7px; }
   :lang(en) .stage-collection { white-space: normal; line-height: 1.15; }
   .wordmark strong { white-space: nowrap; }
-}
-@media (min-width:701px) and (max-width:1000px) {
-  :lang(en) .stage-body.long-name[data-format="portrait"] .split-title { font-size: 7vw; }
 }
 @media (max-width:370px) {
   .site-top { padding-inline: 9px; }
@@ -122,9 +107,8 @@ button, input { font-family: inherit; }
   .stage-focus-card, .stage-neighbors .neighbor-card { will-change: auto; }
 }
 
-/* The film and its single title share the same centre line. */
+/* Archive chapter headings */
 :root { --chapter-title-size: clamp(2rem, min(5.4vw, 7.8svh), 6.2rem); }
-.stage-body .film-caption .film-title,
 .archive-section .archive-heading h2 {
   margin: 0;
   font: 360 var(--chapter-title-size)/1.08 var(--serif);
@@ -132,17 +116,39 @@ button, input { font-family: inherit; }
   text-align: center;
   text-wrap: balance;
 }
-.stage-body .film-caption .film-title {
+/* A single moving spread keeps the two title wings on the film’s optical axis. */
+.stage-body { --frame-width: min(54vw, 98svh); }
+.stage-body[data-format="portrait"] { --frame-width: min(38vw, 36svh); }
+.film-spread {
   position: absolute;
-  inset: auto auto calc(100% + clamp(12px, 2.1svh, 25px)) 50%;
-  transform: translateX(-50%);
-  width: min(92vw, 1200px);
-  max-width: none;
-  height: auto;
-  overflow: visible;
-  clip-path: none;
-  color: #fff2d6;
-  text-shadow: 0 2px 22px #100d09a8;
+  inset: 0;
+  transform: translateY(var(--shift, 0px)) scale(var(--zoom, 1));
+  opacity: var(--visibility, 1);
+  pointer-events: none;
+}
+.film-spread .stage-focus-card,
+.film-spread .stage-focus-card[data-orientation="portrait"] {
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+  opacity: 1;
+}
+.film-spread .split-title {
+  --wing-gap: clamp(6px, .9vw, 18px);
+  --wing-room: calc((100vw - var(--frame-width)) / 2 - var(--wing-gap) - max(16px, 1.6vw));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--frame-width) minmax(0, 1fr);
+  gap: 0 var(--wing-gap);
+  padding-inline: max(8px, 1.2vw);
+  font: 360 min(8.4vw, 16svh, 10rem, calc(var(--wing-room) / var(--word-ems, 5)))/.98 var(--serif);
+  color: #fff0d4;
+  letter-spacing: -.045em;
+  text-shadow: 0 2px 20px #140f1055;
+}
+.film-spread .split-title span { min-width: 0; padding: 0; text-wrap: balance; }
+:lang(zh-CN) .film-spread .split-title { line-height: 1.13; letter-spacing: -.055em; }
+@media (max-width:700px) {
+  .stage-body { --frame-width: min(48vw, 94svh); }
+  .stage-body[data-format="portrait"] { --frame-width: min(42vw, 35svh); }
 }
 .stage-body .stage-neighbors { display: none; }
 .stage-body .stage-card-label { display: grid; width: 34px; height: 34px; place-items: center; padding: 0; border-radius: 50%; }

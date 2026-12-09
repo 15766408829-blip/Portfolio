@@ -52,13 +52,15 @@
         </div>
       </header>
       <div class="stage-body" data-format="portrait">
-        <div class="film-caption" id="film-caption">
-          <h1 class="film-title" id="film-title" aria-live="polite">Gold in the Moss</h1>
+        <div class="film-spread">
+          <h1 class="split-title" id="film-title" aria-label="Gold in the Moss" aria-live="polite">
+            <span aria-hidden="true">Gold</span><span aria-hidden="true">in the Moss</span>
+          </h1>
+          <button type="button" class="stage-focus-card" data-orientation="portrait" id="stage-feature" aria-haspopup="dialog" aria-label="Play Gold in the Moss">
+            <img id="stage-feature-image" src="assets/selected/08.webp" alt="" width="1280" height="2276">
+            <span class="stage-card-label"><i class="watch-icon" aria-hidden="true"></i></span>
+          </button>
         </div>
-        <button type="button" class="stage-focus-card" data-orientation="portrait" id="stage-feature" aria-haspopup="dialog" aria-label="Play Gold in the Moss">
-          <img id="stage-feature-image" src="assets/selected/08.webp" alt="" width="1280" height="2276">
-          <span class="stage-card-label"><i class="watch-icon" aria-hidden="true"></i></span>
-        </button>
         <div class="stage-neighbors" aria-label="Adjacent films" data-zh-label="相邻作品">
           <button type="button" class="neighbor-card" id="rail-previous"><img alt=""><span class="neighbor-title"></span></button>
           <button type="button" class="neighbor-card" id="rail-next"><img alt=""><span class="neighbor-title"></span></button>

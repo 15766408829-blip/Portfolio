@@ -22,6 +22,8 @@ function playLabel(film) {
 
 const stage = document.querySelector("#stage");
 const stageTitle = document.querySelector("#film-title");
+const filmSpread = document.querySelector(".film-spread");
+const titleMeasure = document.createElement("canvas").getContext("2d");
 const stageCounter = document.querySelector("#current-count");
 const transportName = document.querySelector("#transport-name");
 const progress = document.querySelector("#stage-progress");
@@ -231,11 +233,27 @@ function renderStage(nextPosition, initial = false, updateLocation = true) {
 
 function updateStageCopy(film) {
   const title = filmTitle(film);
-  stageTitle.textContent = title;
-  stageTitle.classList.toggle("is-long", title.length >= t(8, 16));
+  const halves = t(film.splitTitle, film.splitTitleEn);
+  stageTitle.setAttribute("aria-label", title);
+  Array.from(stageTitle.children).forEach((span, i) => { span.textContent = halves[i]; });
+  fitStageTitle();
   transportName.textContent = title;
   stageFeature.setAttribute("aria-label", playLabel(film));
 }
+
+// Keep even the longest word inside its wing as the viewport and language change.
+function fitStageTitle() {
+  let widest = 1;
+  for (const span of stageTitle.children) {
+    const style = getComputedStyle(span);
+    titleMeasure.font = style.fontStyle + " 100px " + style.fontFamily;
+    for (const word of span.textContent.split(/\s+/)) {
+      widest = Math.max(widest, titleMeasure.measureText(word).width / 100);
+    }
+  }
+  stageTitle.style.setProperty("--word-ems", widest.toFixed(3));
+}
+document.fonts.addEventListener("loadingdone", fitStageTitle);
 
 function cycleIndex(value, increment, length) {
   return (value + increment + length) % length;
@@ -556,7 +574,7 @@ document.addEventListener("fullscreenchange", updateFullscreenLabel);
 
 function changeFocusMode(enabled) {
   stage.classList.toggle("is-focus", enabled);
-  document.querySelector("#film-caption").inert = enabled;
+  stageTitle.inert = enabled;
   stageFeature.inert = enabled;
   for (const { button } of neighboringCards) button.inert = enabled;
   focusButton.textContent = enabled ? t("显示信息", "Show info") : t("纯画面", "Focus");
@@ -634,7 +652,7 @@ function readReelScroll() {
     button.style.setProperty("--zoom", (.46 + near * .54).toFixed(4));
     button.style.setProperty("--visibility", (.70 + near * .30).toFixed(3));
   }
-  placeCard(stageFeature, 0);
+  placeCard(filmSpread, 0);
   neighboringCards.forEach(({button, step}) => placeCard(button, step));
   const nextVisible = window.scrollY < reelRun.offsetHeight - stage.clientHeight * .15;
   if (reelVisible !== nextVisible) {

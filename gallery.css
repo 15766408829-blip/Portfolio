@@ -13,6 +13,39 @@
     repeating-linear-gradient(3deg, #72583105 0 1px, transparent 1px 3px);
 }
 .archive-section { padding-inline: var(--folio-inset); }
+#graphics {
+  /* A warm laid-paper ground, with a chain line between groups of fine fibres. */
+  background-color: #f2ecdf;
+  background-image:
+    radial-gradient(ellipse at 22% 30%, #fffdf581, transparent 68%),
+    radial-gradient(ellipse at 80% 65%, #c5ac8535, transparent 62%),
+    repeating-linear-gradient(90deg, #8e724318 0 1px, transparent 1px 38px),
+    repeating-linear-gradient(3deg, #6b58370c 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(115deg, transparent 0 6px, #fffdf45c 6px 7px, transparent 7px 11px);
+  background-size: 100% 680px, 100% 930px, auto, auto, auto;
+}
+#graphics .archive-heading { position: relative; isolation: isolate; }
+#graphics .archive-heading::before,
+#graphics .archive-heading::after {
+  /* Engraved arcs sit in the outer margins of the opening spread. */
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: 50%;
+  width: clamp(76px, 23vw, 370px);
+  height: clamp(100px, 15vw, 210px);
+  background: repeating-radial-gradient(ellipse at 0% 115%, transparent 0 7px, #987b5180 7.3px 8px, transparent 8.4px 13px);
+  mask-image: radial-gradient(ellipse 100% 47% at 0 53%, #000 12%, #000c 42%, transparent 98%);
+}
+#graphics .archive-heading::before {
+  left: calc(-1 * var(--folio-inset));
+  transform: translateY(-50%);
+}
+#graphics .archive-heading::after {
+  right: calc(-1 * var(--folio-inset));
+  transform: translateY(-50%) rotate(180deg);
+}
 .archive-section + .archive-section { border-color: var(--rule); }
 .archive-navigation { background: var(--sheet); }
 .archive-end { border-color: var(--rule); }
