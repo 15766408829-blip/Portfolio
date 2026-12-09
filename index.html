@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="AI brand films, storyboards, jewelry still lifes and visual studies by Mingchi Huang.">
+  <meta name="theme-color" content="#15211f">
+  <title>Mingchi Huang — Films &amp; Stills</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="cinema.css">
+  <link rel="stylesheet" href="exhibits.css">
+  <link rel="stylesheet" href="gallery.css">
+  <link rel="stylesheet" href="type.css">
+  <script src="language.js" defer></script>
+  <script src="selected-data.js" defer></script>
+  <script src="exhibit-data.js" defer></script>
+  <script src="cinema.js" defer></script>
+  <script src="exhibits.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#show-index" data-zh="跳到作品索引">Skip to film index</a>
+  <main>
+  <div class="reel-run" id="reel-run">
+  <div class="cinema">
+    <section class="stage" id="stage" aria-label="Selected film reel" data-zh-label="精选影像轮播">
+      <div class="stage-media" id="stage-media" aria-hidden="true">
+        <div class="stage-layer is-active">
+          <img class="stage-poster" src="assets/selected/08.webp" alt="" fetchpriority="high" width="1280" height="2276">
+          <video class="stage-preview" muted playsinline loop preload="none" tabindex="-1"></video>
+        </div>
+        <div class="stage-layer">
+          <img class="stage-poster" alt="">
+          <video class="stage-preview" muted playsinline loop preload="none" tabindex="-1"></video>
+        </div>
+      </div>
+      <div class="stage-scrim" aria-hidden="true"></div>
+      <div class="stage-guide" aria-hidden="true"></div>
+      <header class="site-top">
+        <a href="#" class="wordmark" id="home-stage" aria-label="Mingchi Huang, return to the opening film" data-zh-label="黄明池，回到第一支作品">
+          <i class="wordmark-icon" aria-hidden="true">明</i><span><strong data-zh="黄明池">Mingchi Huang</strong><small data-zh="AIGC 品牌影像">AI Brand Films</small></span>
+        </a>
+        <nav class="primary-navigation" aria-label="Portfolio navigation" data-zh-label="作品集主导航">
+          <span aria-current="page" data-zh="精选影像">Selected Films</span>
+          <a href="#graphics" id="show-graphics" data-zh="平面作品">Stills</a>
+          <a href="#storyboards" id="show-storyboards" data-zh="分镜与成片">Storyboards &amp; Films</a>
+        </nav>
+        <div class="site-top-actions">
+          <button type="button" id="language-toggle" class="language-switch quiet-button" data-language-toggle aria-label="切换到中文" lang="zh-CN">中文</button>
+          <button type="button" id="toggle-preview" class="quiet-button">Pause preview</button>
+          <button type="button" id="toggle-focus" class="quiet-button" aria-pressed="false">Clean view</button>
+          <button type="button" id="open-about" class="quiet-button" aria-haspopup="dialog" data-zh="关于">About</button>
+        </div>
+      </header>
+      <div class="stage-body" data-format="portrait">
+        <div class="film-caption" id="film-caption">
+          <h1 class="film-title" id="film-title" aria-live="polite">Gold in the Moss</h1>
+        </div>
+        <button type="button" class="stage-focus-card" data-orientation="portrait" id="stage-feature" aria-haspopup="dialog" aria-label="Play Gold in the Moss">
+          <img id="stage-feature-image" src="assets/selected/08.webp" alt="" width="1280" height="2276">
+          <span class="stage-card-label"><i class="watch-icon" aria-hidden="true"></i></span>
+        </button>
+        <div class="stage-neighbors" aria-label="Adjacent films" data-zh-label="相邻作品">
+          <button type="button" class="neighbor-card" id="rail-previous"><img alt=""><span class="neighbor-title"></span></button>
+          <button type="button" class="neighbor-card" id="rail-next"><img alt=""><span class="neighbor-title"></span></button>
+        </div>
+      </div>
+    </section>
+
+    <nav class="transport" aria-label="Browse films" data-zh-label="影像浏览">
+      <div class="stage-collections" id="stage-collections" role="group" aria-label="Film reel categories" data-zh-label="轮播分类"></div>
+      <div class="transport-status"><span id="current-count">01 / 21</span><span id="transport-name">Gold in the Moss</span></div>
+      <ol class="stage-progress" id="stage-progress" aria-label="Go to a film" data-zh-label="跳转到指定作品"></ol>
+      <div class="transport-navigation">
+        <button type="button" class="transport-control" data-direction="previous" id="stage-previous" data-zh="上一支">Previous</button>
+        <button type="button" class="transport-control" data-direction="next" id="stage-next" data-zh="下一支">Next</button>
+      </div>
+      <button type="button" class="index-control" aria-haspopup="dialog" id="show-index"><span class="index-icon" aria-hidden="true"></span><span data-zh="作品索引">Film index</span></button>
+      <span class="scroll-hint" data-zh="上下滚动浏览">Scroll to explore</span>
+    </nav>
+  </div>
+  <div class="reel-distance" aria-hidden="true"></div>
+  </div>
+  <div class="project-archive">
+    <nav class="archive-navigation" aria-label="Portfolio sections" data-zh-label="作品分区"><a href="#reel-run" data-zh="精选影像">Selected Films</a><a href="#graphics" data-zh="平面作品">Stills</a><a href="#storyboards" data-zh="分镜与成片">Storyboards &amp; Films</a><button type="button" class="language-switch" data-language-toggle aria-label="切换到中文" lang="zh-CN">中文</button></nav>
+    <section id="graphics" class="archive-section" aria-labelledby="graphics-heading">
+      <header class="archive-heading">
+        <span class="folio-flourish" aria-hidden="true"><i></i></span>
+        <h2 id="graphics-heading" data-zh="平面作品">Stills</h2>
+        <p data-zh="六组系列 · 十六幅作品">Six series · Sixteen images</p>
+      </header>
+      <div class="exhibit-shelf" id="graphics-shelf"></div>
+      <details class="collection-drawer">
+        <summary>
+          <span class="drawer-preview" aria-hidden="true">
+            <img src="assets/archive/editorial-dior.webp" loading="lazy" alt="">
+            <img src="assets/archive/paperstone-key-visual.webp" loading="lazy" alt="">
+            <img src="assets/archive/bakery-key-visual.webp" loading="lazy" alt="">
+          </span>
+          <span class="drawer-label"><strong data-zh="往期海报与电商视觉">Posters &amp; E-commerce</strong><small data-zh="往期档案 · 4 个项目">Archive · 4 projects</small></span>
+          <i class="drawer-toggle" aria-hidden="true"></i>
+        </summary>
+        <div class="exhibit-shelf" id="poster-shelf"></div>
+      </details>
+    </section>
+    <section id="storyboards" class="archive-section" aria-labelledby="boards-heading">
+      <header class="archive-heading">
+        <span class="folio-flourish" aria-hidden="true"><i></i></span>
+        <h2 id="boards-heading" data-zh="分镜与成片">Storyboards &amp; Films</h2>
+      </header>
+      <details class="collection-drawer">
+        <summary>
+          <span class="drawer-preview" aria-hidden="true">
+            <img src="assets/archive/boards/jomalone-01.webp" loading="lazy" alt="">
+            <img src="assets/archive/boards/jomalone-02.webp" loading="lazy" alt="">
+            <img src="assets/archive/jomalone-keyframe.webp" loading="lazy" alt="">
+          </span>
+          <span class="drawer-label"><strong data-zh="从分镜到银幕">From Sketch to Screen</strong><small data-zh="项目档案 · 7 支成片">Project archive · 7 films</small></span>
+          <i class="drawer-toggle" aria-hidden="true"></i>
+        </summary>
+        <div class="exhibit-shelf" id="boards-shelf"></div>
+      </details>
+    </section>
+    <footer class="archive-end"><span data-zh="黄明池 · AIGC 品牌影像">Mingchi Huang · AI Brand Films</span><a href="#reel-run" data-zh="返回精选影像 ↑">Back to films ↑</a></footer>
+  </div>
+  </main>
+
+  <dialog class="overlay-dialog index-dialog" id="work-index" aria-labelledby="index-title" data-view="grid">
+    <div class="overlay-shell">
+      <header class="overlay-header">
+        <div><p class="overlay-kicker" data-zh="黄明池">Mingchi Huang</p><h2 class="overlay-title" id="index-title" data-zh="作品索引">Film index</h2></div>
+        <button type="button" class="language-switch" data-language-toggle aria-label="切换到中文" lang="zh-CN">中文</button>
+        <button type="button" class="close-control" data-close aria-label="Close film index" data-zh-label="关闭作品索引"><span aria-hidden="true">×</span></button>
+      </header>
+      <div class="index-toolbar">
+        <div class="index-filters" aria-label="Filter films" data-zh-label="作品分类" role="group" id="index-filters"></div>
+        <button type="button" class="view-control" id="index-view" aria-pressed="false">List</button>
+        <p class="index-count" id="index-count" role="status">21 films</p>
+      </div>
+      <div class="index-content" id="index-content">
+        <div class="index-work-grid" id="index-work-grid"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="player-dialog" id="player" aria-labelledby="player-title">
+    <div class="player-shell" data-fit="fill">
+      <div class="player-media">
+        <video id="film-player" playsinline preload="metadata" aria-labelledby="player-title"></video>
+        <p class="player-error" id="player-error" hidden><span data-zh="浏览器未能播放此成片。">This film could not be played. </span><a id="file-link" data-zh="打开视频文件">Open video file</a></p>
+      </div>
+      <div class="player-scrim" aria-hidden="true"></div>
+      <header class="player-header">
+        <button type="button" class="player-back" data-close aria-label="Close player and return to work" data-zh-label="返回作品，关闭播放器" data-zh="返回作品">Back to work</button>
+        <div class="player-identity"><span class="player-signature" data-zh="黄明池">Mingchi Huang</span><button type="button" class="language-switch" data-language-toggle aria-label="切换到中文" lang="zh-CN">中文</button></div>
+      </header>
+      <footer class="player-footer">
+        <div class="player-information">
+          <p id="player-category"></p>
+          <h2 id="player-title"></h2>
+          <p id="player-summary"></p>
+          <button type="button" id="player-breakdown" class="player-breakdown" aria-haspopup="dialog" hidden>View storyboard</button>
+        </div>
+        <div class="player-navigation">
+          <button type="button" class="transport-control" id="player-previous" data-zh="上一支">Previous</button>
+          <button type="button" class="transport-control" id="player-next" data-zh="下一支">Next</button>
+        </div>
+        <div class="player-controls">
+          <input type="range" id="player-seek" min="0" max="1" value="0" step="0.01" aria-label="Playback position" data-zh-label="播放进度">
+          <div class="player-control-row">
+            <button type="button" id="player-play">Pause</button>
+            <button type="button" id="player-mute">Mute</button>
+            <span id="player-time">00:00 / 00:00</span>
+            <button type="button" id="player-fit">Original ratio</button>
+            <button type="button" id="player-fullscreen">Fullscreen</button>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </dialog>
+
+  <dialog class="overlay-dialog about-dialog" id="about" aria-labelledby="about-title">
+    <div class="overlay-shell">
+      <header class="overlay-header">
+        <div><p class="overlay-kicker" data-zh="AIGC 品牌影像">AI Brand Films</p><h2 class="overlay-title" id="about-title" data-zh="黄明池">Mingchi Huang</h2></div>
+        <button type="button" class="language-switch" data-language-toggle aria-label="切换到中文" lang="zh-CN">中文</button>
+        <button type="button" class="close-control" data-close aria-label="Close about" data-zh-label="关闭关于"><span aria-hidden="true">×</span></button>
+      </header>
+      <div class="about-content">
+        <p data-zh="以人物、产品与场景为起点，制作 AIGC 品牌短片。">I make AI brand films about people, objects and the spaces they share.</p>
+        <p data-zh="这里收录了 21 支精选短片、从分镜到成片的创作过程，以及珠宝静物和场景视觉。">Explore twenty-one selected films, follow storyboards through to the final cut, and browse a collection of jewelry still lifes and imagined settings.</p>
+        <button type="button" class="view-control" id="index-from-about" aria-haspopup="dialog" data-zh="浏览全部作品">Explore the film index</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="overlay-dialog exhibit-dialog exhibit-detail" id="exhibit-detail" aria-labelledby="detail-title">
+    <div class="overlay-shell exhibit-shell">
+      <header class="overlay-header">
+        <div><p class="overlay-kicker" id="detail-kicker"></p><h2 class="overlay-title" id="detail-title"></h2></div>
+        <button type="button" class="language-switch" data-language-toggle aria-label="切换到中文" lang="zh-CN">中文</button>
+        <button type="button" class="close-control" data-exhibit-close aria-label="Close project" data-zh-label="关闭项目详情"><span aria-hidden="true">×</span></button>
+      </header>
+      <div class="exhibit-content" id="detail-content"></div>
+    </div>
+  </dialog>
+
+  <dialog class="lightbox" id="exhibit-image" aria-labelledby="lightbox-caption">
+    <div class="lightbox-shell">
+      <button type="button" class="close-control" data-exhibit-close aria-label="Close image" data-zh-label="关闭大图"><span aria-hidden="true">×</span></button>
+      <figure><img id="lightbox-image" alt=""><figcaption id="lightbox-caption"></figcaption></figure>
+      <div class="lightbox-navigation"><button type="button" class="language-switch" data-language-toggle aria-label="切换到中文" lang="zh-CN">中文</button><button type="button" id="lightbox-previous" data-zh="上一张">Previous image</button><button type="button" id="lightbox-next" data-zh="下一张">Next image</button></div>
+    </div>
+  </dialog>
+</body>
+</html>
